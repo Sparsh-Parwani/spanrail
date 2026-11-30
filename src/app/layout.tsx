@@ -6,28 +6,38 @@ import { AppToaster } from "@/components/ui/AppToaster";
 import "./globals.css";
 
 const SITE_URL = "https://spanrail.vercel.app";
+const OG_IMAGE = "/og-spanrail.png?v=2";
 
 export const metadata: Metadata = {
   title: {
-    default: "Spanrail — Real-Time Observability & Guardrails for AI Agents",
+    default: "Spanrail - Real-Time Observability & Guardrails for AI Agents",
     template: "%s · Spanrail",
   },
   description:
     "Real-time OpenTelemetry trace inspection, inline PII and retry-loop guardrails, and exact per-run token cost accounting for production AI agents.",
   metadataBase: new URL(SITE_URL),
   openGraph: {
-    title: "Spanrail — Real-Time Observability & Guardrails for AI Agents",
+    title: "Spanrail - Real-Time Observability & Guardrails for AI Agents",
     description:
       "See every agent step. Catch slow tool calls and retry loops, mask customer PII inline, and keep token bills predictable.",
     type: "website",
     siteName: "Spanrail",
     url: SITE_URL,
+    images: [
+      {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Spanrail live trace sandbox and 3D neural telemetry hero",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Spanrail — Real-Time Observability & Guardrails for AI Agents",
+    title: "Spanrail - Real-Time Observability & Guardrails for AI Agents",
     description:
       "Real-time trace inspection, inline PII and loop guardrails, and flat OTLP pricing for production LLM agents.",
+    images: [OG_IMAGE],
   },
 };
 
