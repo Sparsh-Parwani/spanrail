@@ -30,6 +30,8 @@ import {
   TACTILE_SPRING,
 } from "@/components/ui/Primitives";
 
+const CLOUD_URL = "https://spanrail-cloud.vercel.app";
+
 const NeuralBrain = dynamic(() => import("@/components/three/NeuralBrain"), {
   ssr: false,
   loading: () => <div className="h-full w-full" aria-hidden="true" />,
@@ -226,10 +228,13 @@ export function HeroSection() {
 
             <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <a
-                href="#demo"
+                href={CLOUD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-tactile inline-flex min-h-[46px] items-center justify-center rounded-full bg-[var(--btn-primary-bg)] px-4 text-center text-[14px] font-medium text-[var(--btn-primary-ink)] sm:px-6 sm:text-[14.5px] [@media(hover:hover)]:hover:bg-[var(--btn-primary-bg-hover)]"
               >
-                Book a demo
+                <span className="sm:hidden">Cloud sandbox</span>
+                <span className="hidden sm:inline">Open Cloud Sandbox</span>
               </a>
 
               <button

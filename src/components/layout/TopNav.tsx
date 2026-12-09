@@ -11,12 +11,19 @@ import { REDUCED_TRANSITION } from "@/components/ui/Primitives";
 import { SpanrailMark } from "@/components/ui/SpanrailMark";
 export { SpanrailMark };
 
-const NAV_LINKS = [
+const CLOUD_URL = "https://spanrail-cloud.vercel.app";
+
+const NAV_LINKS: ReadonlyArray<{
+  href: string;
+  label: string;
+  external?: boolean;
+}> = [
   { href: "/#sandbox", label: "Sandbox" },
   { href: "/#capabilities", label: "Capabilities" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/docs", label: "Docs" },
-] as const;
+  { href: CLOUD_URL, label: "Cloud", external: true },
+];
 
 export function TopNav() {
   const isSoundEnabled = useSpanrailStore((s) => s.isSoundEnabled);
@@ -98,15 +105,27 @@ export function TopNav() {
           aria-label="Primary navigation"
           className="hidden items-center justify-center gap-0.5 justify-self-center md:flex lg:gap-1"
         >
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="inline-flex min-h-[44px] items-center rounded-full px-3 text-[13.5px] font-medium text-[var(--ink-secondary)] transition-colors duration-200 lg:px-4 lg:text-[14px] [@media(hover:hover)]:hover:text-[var(--ink-primary)]"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((link) =>
+            link.external ? (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 text-[13.5px] font-medium text-[var(--accent-brand-text)] transition-colors duration-200 lg:px-4 lg:text-[14px] [@media(hover:hover)]:hover:text-[var(--ink-primary)]"
+              >
+                <span>{link.label}</span>
+              </a>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="inline-flex min-h-[44px] items-center rounded-full px-3 text-[13.5px] font-medium text-[var(--ink-secondary)] transition-colors duration-200 lg:px-4 lg:text-[14px] [@media(hover:hover)]:hover:text-[var(--ink-primary)]"
+              >
+                {link.label}
+              </Link>
+            )
+          )}
         </nav>
 
         <div className="flex items-center gap-1 justify-self-end md:gap-2">
@@ -197,16 +216,29 @@ export function TopNav() {
               style={{ boxShadow: "var(--shadow-stage)" }}
             >
               <div className="spanrail-container flex flex-col gap-1 py-4">
-                {NAV_LINKS.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="inline-flex min-h-[48px] items-center rounded-xl px-3.5 text-[15.5px] font-medium text-[var(--ink-primary)] active:bg-[var(--bg-surface-subtle)]"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                {NAV_LINKS.map((link) =>
+                  link.external ? (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="inline-flex min-h-[48px] items-center rounded-xl px-3.5 text-[15.5px] font-medium text-[var(--accent-brand-text)] active:bg-[var(--bg-surface-subtle)]"
+                    >
+                      Open Spanrail Cloud
+                    </a>
+                  ) : (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="inline-flex min-h-[48px] items-center rounded-xl px-3.5 text-[15.5px] font-medium text-[var(--ink-primary)] active:bg-[var(--bg-surface-subtle)]"
+                    >
+                      {link.label}
+                    </Link>
+                  )
+                )}
 
                 <div className="mt-2 border-t border-[var(--border-whisper)] pt-3">
                   <Link

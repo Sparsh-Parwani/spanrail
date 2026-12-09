@@ -2,22 +2,26 @@ import Link from "next/link";
 import { SpanrailMark } from "@/components/ui/SpanrailMark";
 
 const PORTFOLIO_URL = "https://sparshparwaniportfolio.vercel.app/";
+const CLOUD_URL = "https://spanrail-cloud.vercel.app";
 
-const FOOTER_COLUMNS = [
+const FOOTER_COLUMNS: ReadonlyArray<{
+  title: string;
+  links: ReadonlyArray<{ label: string; href: string; external?: boolean }>;
+}> = [
   {
     title: "Product",
     links: [
-      { label: "Live Trace Sandbox", href: "/#sandbox" },
-      { label: "Guardrail Router", href: "/#capabilities" },
-      { label: "Production Impact", href: "/#compare" },
+      { label: "Spanrail Cloud Sandbox", href: CLOUD_URL, external: true },
+      { label: "HITL Approval Queue", href: `${CLOUD_URL}/hitl`, external: true },
+      { label: "Prompt-Diff Evals", href: `${CLOUD_URL}/evals`, external: true },
       { label: "Usage Pricing", href: "/#pricing" },
     ],
   },
   {
     title: "Developers",
     links: [
+      { label: "@spanrail/sdk Tester", href: `${CLOUD_URL}/sdk`, external: true },
       { label: "Quickstart Docs", href: "/docs" },
-      { label: "TypeScript & Python SDK", href: "/docs#sdk" },
       { label: "OTLP Wire Spec", href: "/docs#otlp" },
       { label: "Starter Config", href: "/#demo" },
     ],
@@ -39,7 +43,7 @@ const FOOTER_COLUMNS = [
       { label: "Book Engineering Review", href: "/#demo" },
     ],
   },
-] as const;
+];
 
 export function Footer() {
   return (
@@ -80,12 +84,23 @@ export function Footer() {
                 <ul className="mt-3 space-y-0.5 [@media(pointer:fine)]:space-y-2.5 sm:mt-3.5">
                   {col.links.map((item) => (
                     <li key={item.label}>
-                      <Link
-                        href={item.href}
-                        className="inline-flex min-h-[44px] items-center text-[12.5px] text-[var(--ink-secondary)] transition-colors duration-200 [@media(pointer:fine)]:min-h-0 lg:text-[13px] [@media(hover:hover)]:hover:text-[var(--ink-primary)]"
-                      >
-                        {item.label}
-                      </Link>
+                      {item.external ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[44px] items-center text-[12.5px] text-[var(--ink-secondary)] transition-colors duration-200 [@media(pointer:fine)]:min-h-0 lg:text-[13px] [@media(hover:hover)]:hover:text-[var(--accent-brand-text)]"
+                        >
+                          {item.label}
+                        </a>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          className="inline-flex min-h-[44px] items-center text-[12.5px] text-[var(--ink-secondary)] transition-colors duration-200 [@media(pointer:fine)]:min-h-0 lg:text-[13px] [@media(hover:hover)]:hover:text-[var(--ink-primary)]"
+                        >
+                          {item.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -96,9 +111,9 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[var(--border-whisper)] pt-6 text-[12px] text-[var(--ink-muted)] sm:mt-14 sm:flex-row sm:items-center lg:text-[12.5px]">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <p>© 2026 Spanrail Inc. All rights reserved.</p>
+            <p>&copy; 2026 Spanrail Inc. All rights reserved.</p>
             <span aria-hidden="true" className="opacity-40">
-              ·
+              &middot;
             </span>
             <p>
               Made by{" "}
