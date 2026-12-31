@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useSpanrailStore } from "@/store/useSpanrailStore";
 import { initSoundEngine, playSwitchClick } from "@/lib/sound";
 import { useBreakpoint } from "@/lib/useBreakpoint";
+import { VisualBoundary } from "@/components/ui/VisualBoundary";
 
 const GhostFibers = dynamic(() => import("@/components/GhostFibers"), {
   ssr: false,
@@ -137,35 +138,37 @@ export function PageShellEffects() {
 
       {allowWebglBg && (
         <div className="absolute inset-0" style={{ opacity: 0.6 }}>
-          <GhostFibers
-            glowColor="#2ea8d1"
-            secondaryColor="#f2994a"
-            lineColor="#d9f3fc"
-            gradient="depth"
-            layers={3}
-            twist={1.2}
-            threads={38}
-            fiberStyle="dots"
-            depthOfField={0.85}
-            hoverEffect="focus"
-            intro={true}
-            mouseInteraction={true}
-            waves={1.15}
-            volume={0.9}
-            rotation={21}
-            perspective={1}
-            density={0.8}
-            thickness={1.22}
-            foldGlow={1.05}
-            flow={0.72}
-            focusDepth={0.25}
-            particles={0.45}
-            brightness={1.62}
-            glow={0.72}
-            lightMode={false}
-            dpr={1}
-            scrollParallax
-          />
+          <VisualBoundary>
+            <GhostFibers
+              glowColor="#2ea8d1"
+              secondaryColor="#f2994a"
+              lineColor="#d9f3fc"
+              gradient="depth"
+              layers={3}
+              twist={1.2}
+              threads={38}
+              fiberStyle="dots"
+              depthOfField={0.85}
+              hoverEffect="focus"
+              intro={true}
+              mouseInteraction={true}
+              waves={1.15}
+              volume={0.9}
+              rotation={21}
+              perspective={1}
+              density={0.8}
+              thickness={1.22}
+              foldGlow={1.05}
+              flow={0.72}
+              focusDepth={0.25}
+              particles={0.45}
+              brightness={1.62}
+              glow={0.72}
+              lightMode={false}
+              dpr={1}
+              scrollParallax
+            />
+          </VisualBoundary>
         </div>
       )}
     </div>

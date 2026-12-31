@@ -68,10 +68,10 @@ export default function PrivacyPage() {
                 1. Information submitted via briefing requests
               </h2>
               <p className="mt-2">
-                When you request an architecture review, we use your work email,
-                estimated monthly trace volume, and selected runtime stack
-                solely to prepare a tailored starter configuration and
-                coordinate your engineering briefing.
+                The request form on this site is a sample. Your work email,
+                estimated monthly trace volume, and selected runtime stack are
+                used once to create a starter configuration. They are not saved
+                or sent to anyone, and no meeting is booked.
               </p>
             </section>
 

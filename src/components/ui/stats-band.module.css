@@ -451,3 +451,25 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* Without a script nothing marks the band as seen, so show the finished charts. */
+@media (scripting: none) {
+  .area {
+    opacity: 0.14;
+  }
+  .line {
+    stroke-dashoffset: 0;
+  }
+  .endDot {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .bar {
+    transform: scaleY(1);
+  }
+  .land {
+    opacity: 0.72;
+  }
+  .lit {
+    opacity: 1;
+  }
+}

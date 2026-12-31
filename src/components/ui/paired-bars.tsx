@@ -165,7 +165,7 @@ export function PairedBars({
                             delay: groupIndex * 0.06 + measureIndex * 0.08,
                             ease: [0.22, 1, 0.36, 1],
                           }}
-                          className="absolute inset-y-[1.5px] left-0 rounded-[2px] will-change-transform"
+                          className="bar-grow absolute inset-y-[1.5px] left-0 rounded-[2px] will-change-transform"
                           style={{
                             width: targetWidth,
                             transformOrigin: "left center",
@@ -288,7 +288,7 @@ export function PairedBars({
                               delay: groupIndex * 0.08 + measureIndex * 0.1,
                               ease: [0.22, 1, 0.36, 1],
                             }}
-                            className="absolute inset-y-[2px] left-0 rounded-[2px] will-change-transform"
+                            className="bar-grow absolute inset-y-[2px] left-0 rounded-[2px] will-change-transform"
                             style={{
                               width: targetWidth,
                               transformOrigin: "left center",

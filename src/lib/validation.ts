@@ -80,7 +80,6 @@ export interface DemoBookingResponse {
   volumeTier: VolumeTier;
   agentStacks: AgentStack[];
   primaryGoal: PrimaryGoal;
-  scheduledWindow: string;
   summary: string;
   otelConfigFilename: string;
   otelConfigContent: string;

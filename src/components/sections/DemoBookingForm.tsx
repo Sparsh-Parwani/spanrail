@@ -195,7 +195,7 @@ export function DemoBookingForm() {
       if (!response.ok) {
         setSubmitError(
           (data as { error?: string }).error ??
-            "Could not reserve briefing. Please retry."
+            "Could not create the config. Please retry."
         );
         playSwitchClick(false);
         return;
@@ -203,7 +203,7 @@ export function DemoBookingForm() {
 
       setConfirmation(data as DemoBookingResponse);
       playSuccessConfirm();
-      toast.success("Architecture briefing confirmed");
+      toast.success("Starter config ready");
     } catch {
       setSubmitError("Network error while submitting. Please try again.");
       playSwitchClick(false);
@@ -248,8 +248,8 @@ export function DemoBookingForm() {
               Walk through your agent traces with engineering.
             </h2>
             <p className="mx-auto mt-2.5 max-w-[44ch] text-[13.5px] leading-[1.6] text-[var(--ink-secondary)] md:text-[14px] lg:mt-3 lg:max-w-[48ch] lg:text-[15.5px]">
-              Book a 25-minute review with a systems engineer, or grab the
-              starter OpenTelemetry config below with zero signup.
+              A sample form: no meeting is booked, and nothing is saved or
+              sent on. You get a starter OpenTelemetry config for your stack.
             </p>
           </div>
 
@@ -329,7 +329,7 @@ export function DemoBookingForm() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <QuietStatusPill tone="pass">
-                      Architecture briefing confirmed
+                      Starter config ready
                     </QuietStatusPill>
                     <span className="tabular-telemetry text-[11.5px] font-medium text-[var(--ink-muted)] lg:text-[12.5px]">
                       Ref · {confirmation.bookingRef}
@@ -337,7 +337,7 @@ export function DemoBookingForm() {
                   </div>
 
                   <h3 className="mt-5 text-[19px] font-medium tracking-[-0.02em] text-[var(--ink-primary)] lg:text-[21px]">
-                    Your starter environment is ready.
+                    Your config is ready. No meeting was booked.
                   </h3>
 
                   <p className="mt-2 text-[13px] leading-[1.6] text-[var(--ink-secondary)] md:text-[13.5px] lg:mt-2.5 lg:text-[14.5px] lg:leading-[1.65]">
@@ -436,7 +436,7 @@ export function DemoBookingForm() {
                                 }`}
                               >
                                 {emailError ??
-                                  "Work email required for dedicated sandbox provisioning."}
+                                  "Only used to fill in your config. It is not saved."}
                               </p>
                             </div>
 
@@ -580,11 +580,11 @@ export function DemoBookingForm() {
                       {isSubmitting ? (
                         <>
                           <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                          <span>Provisioning…</span>
+                          <span>Creating…</span>
                         </>
                       ) : currentStep === 1 ? (
                         <>
-                          <span>Confirm briefing</span>
+                          <span>Create my config</span>
                           <Check className="h-4 w-4 shrink-0" />
                         </>
                       ) : (

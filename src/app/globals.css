@@ -192,6 +192,27 @@ code {
     box-shadow 220ms var(--ease-enter);
 }
 
+[data-reveal="waiting"] {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 22px));
+}
+
+[data-reveal="shown"] {
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+
+/* Bars grow from zero with a script. Without one they stand at full length. */
+@media (scripting: none) {
+  .bar-grow {
+    transform: none !important;
+  }
+  .bar-step {
+    transform: translateX(var(--bar-x)) scaleX(var(--bar-w)) !important;
+  }
+}
+
 .btn-tactile {
   transition:
     transform 180ms var(--ease-enter),

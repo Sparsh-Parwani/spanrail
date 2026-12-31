@@ -1,9 +1,12 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { m } from "framer-motion";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useBreakpoint } from "@/lib/useBreakpoint";
 
+type RevealState = "idle" | "waiting" | "shown";
+
+// The server sends the content visible. Only a running script may hide it, and
+// only while it is still below the window, so nothing is lost without one.
 export function ScrollReveal({
   children,
   delay = 0,
@@ -15,25 +18,42 @@ export function ScrollReveal({
   y?: number;
   className?: string;
 }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [state, setState] = useState<RevealState>("idle");
   const { prefersReducedMotion } = useBreakpoint();
 
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion || !("IntersectionObserver" in window)) {
+      setState("idle");
+      return;
+    }
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+
+    setState("waiting");
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setState("shown");
+        observer.disconnect();
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [prefersReducedMotion]);
 
   return (
-    <m.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{
-        duration: 0.52,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+    <div
+      ref={ref}
+      data-reveal={state}
       className={className}
+      style={
+        {
+          "--reveal-y": `${y}px`,
+          "--reveal-delay": `${delay}s`,
+        } as CSSProperties
+      }
     >
       {children}
-    </m.div>
+    </div>
   );
 }

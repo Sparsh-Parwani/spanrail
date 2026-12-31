@@ -39,8 +39,8 @@ function buildTailoredOtelConfig(
 
   return `/**
  * Spanrail OpenTelemetry Starter Configuration
- * Booking Reference: ${bookingRef}
- * Provisioned for: ${input.email} (${input.volumeTier} monthly traces)
+ * Reference: ${bookingRef}
+ * Made for: ${input.email} (${input.volumeTier} monthly traces)
  * Primary Objective: ${input.primaryGoal}
  */
 import { initSpanrail } from "@spanrail/otel";
@@ -127,12 +127,11 @@ export async function POST(request: Request) {
     volumeTier: data.volumeTier,
     agentStacks: data.agentStacks,
     primaryGoal: data.primaryGoal,
-    scheduledWindow: "Within 1 business day · Direct engineering briefing",
     summary: `Prepared for ${companyDomain} running ${stackSummary} at ${data.volumeTier} monthly traces, focused on "${data.primaryGoal}".${estimateNote}`,
     otelConfigFilename: "spanrail.otel.ts",
     otelConfigContent,
   };
 
-  // Production note: wire CRM/webhook persistence (e.g. Resend / HubSpot / Slack webhook) here before launch.
+  // Nothing is stored or sent, and the form says so. Change its words when a CRM or email webhook is wired in here.
   return NextResponse.json(payload, { status: 201 });
 }

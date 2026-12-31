@@ -184,7 +184,7 @@ npm run build
 npm run start
 ```
 
-> **Project Scope:** Flagship Front-End Design Engineering case study by [Sparsh Parwani](https://sparshparwaniportfolio.vercel.app/). UI telemetry traces and cost comparisons are deterministically modeled; `POST /api/demo-booking` runs live Zod validation, generates a SHA-256 booking reference, and emits downloadable OpenTelemetry (`spanrail.otel.ts`) configs ready for CRM/webhook integration.
+> **Project Scope:** Flagship Front-End Design Engineering case study by [Sparsh Parwani](https://sparshparwaniportfolio.vercel.app/). UI telemetry traces and cost comparisons are deterministically modeled; `POST /api/demo-booking` runs live Zod validation, generates a SHA-256 booking reference, and emits downloadable OpenTelemetry (`spanrail.otel.ts`) configs ready for CRM/webhook integration. The form says that it is a sample: nothing is stored or sent, and no meeting is booked.
 
 ---
 

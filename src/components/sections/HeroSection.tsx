@@ -1,7 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { ArrowDown, Check, ChevronDown, Copy } from "lucide-react";
 import { toast } from "sonner";
@@ -29,6 +35,7 @@ import {
   SoftSwitch,
   TACTILE_SPRING,
 } from "@/components/ui/Primitives";
+import { VisualBoundary } from "@/components/ui/VisualBoundary";
 
 const CLOUD_URL = "https://spanrail-cloud.vercel.app";
 
@@ -254,7 +261,11 @@ export function HeroSection() {
           </div>
 
           <div className="h-[235px] w-full sm:h-[310px] lg:col-span-5 lg:h-[380px]">
-            <NeuralBrain />
+            <VisualBoundary
+              fallback={<div className="h-full w-full" aria-hidden="true" />}
+            >
+              <NeuralBrain />
+            </VisualBoundary>
           </div>
         </div>
 
@@ -520,11 +531,15 @@ export function HeroSection() {
                                     delay: 0.05 + spanIdx * 0.03,
                                   }
                             }
-                            className="absolute inset-0 w-full rounded-[2px] will-change-transform"
-                            style={{
-                              transformOrigin: "left center",
-                              backgroundColor: getSpanBarColor(span.tone),
-                            }}
+                            className="bar-step absolute inset-0 w-full rounded-[2px] will-change-transform"
+                            style={
+                              {
+                                transformOrigin: "left center",
+                                backgroundColor: getSpanBarColor(span.tone),
+                                "--bar-x": `${startPct}%`,
+                                "--bar-w": widthPct / 100,
+                              } as CSSProperties
+                            }
                           />
                         </div>
                       </div>
@@ -598,11 +613,15 @@ export function HeroSection() {
                                     delay: 0.05 + spanIdx * 0.03,
                                   }
                             }
-                            className="absolute inset-0 w-full rounded-[2px] will-change-transform"
-                            style={{
-                              transformOrigin: "left center",
-                              backgroundColor: getSpanBarColor(span.tone),
-                            }}
+                            className="bar-step absolute inset-0 w-full rounded-[2px] will-change-transform"
+                            style={
+                              {
+                                transformOrigin: "left center",
+                                backgroundColor: getSpanBarColor(span.tone),
+                                "--bar-x": `${startPct}%`,
+                                "--bar-w": widthPct / 100,
+                              } as CSSProperties
+                            }
                           />
                         </div>
 
